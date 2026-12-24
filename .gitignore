@@ -1,0 +1,17 @@
+# macos
+.DS_Store
+
+# kicad
+*-backups/
+*.kicad_prl
+_autosave-*
+*.lck
+~*
+fp-info-cache
+
+# python
+__pycache__/
+*.pyc
+
+# firmware build output
+build/

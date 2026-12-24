@@ -1,0 +1,68 @@
+# at28c256 eeprom programmer (macos-friendly)
+
+a standalone eeprom programmer for fast rom iteration on a 6502 computer, without relying on windows-only tools.
+it uses an **arduino nano** and **2x 74hc164 shift registers** to drive the eeprom address bus, write bytes in parallel, and read them back to verify.
+
+<img src="prototyping/images/breadboard_prototype.jpeg" width="360" alt="breadboard prototype">
+
+## status
+
+| stage | state |
+| --- | --- |
+| shift register chain on breadboard | tested |
+| full eeprom write + verify on breadboard | in progress |
+| pcb | next |
+| macos host tool | planned |
+| enclosure | planned |
+
+## why this exists
+
+i purchased a tl48 programmer but the workflow was not reliable on my mac. rather than depend on windows software, i am building a dedicated programmer that:
+
+- works over standard usb serial
+- supports full-chip programming + verify
+- fits the actual needs of a 6502 rom development loop
+
+## how it works
+
+- the **arduino nano** handles all control and timing, and talks to the computer over usb.
+- the **shift registers** turn 2 nano pins into the 15 address lines the eeprom needs.
+- the **data bus** (8 lines) connects directly to the nano for writes and reads.
+- the **control signals** (/we, /oe, /ce) decide who drives the data bus and when a byte is written.
+
+## testing the breadboard
+
+upload `software/firmware/eeprom_programmer/eeprom_programmer.ino`, then open the serial monitor at 115200 baud with the line ending set to newline.
+
+| command | what it does |
+| --- | --- |
+| `A` | address line test, overwrites 16 bytes |
+| `T` | write and verify the full chip, overwrites everything |
+| `R AAAA` | read one byte (hex) |
+| `W AAAA DD` | write one byte (hex) |
+
+## repo layout
+
+| folder | what is in it |
+| --- | --- |
+| `docs/` | finished project documentation |
+| `prototyping/` | breadboard-era notes, test code, schematics and photos |
+| `hardware/` | pcb files: `kicad`, `gerbers`, `bom`, `assembly`, `docs`, `images` |
+| `software/` | `firmware` for the nano, `host` for the mac tool, `tests` |
+| `mechanical/` | enclosure: `cad`, `print`, `docs`, `images` |
+| `future_plans/` | roadmap, serial protocol draft and software tasks |
+
+the schematics in `prototyping/` are kept as history and have known wiring errors. do not build from them.
+
+## host tool (planned)
+
+the goal is a small cli tool that feels like this:
+
+```bash
+eeprom flash firmware.bin
+eeprom verify firmware.bin
+eeprom read dump.bin
+eeprom info
+```
+
+want to help build it? start with [software_tasks.md](future_plans/software_tasks.md).

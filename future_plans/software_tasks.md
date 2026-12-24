@@ -24,7 +24,7 @@ Host and Arduino communicate with clear commands, responses, checksums, and retr
 - Useful error codes/messages
 
 Deliverables:
-- `future-plans/PROTOCOL.md` finalized
+- `future_plans/protocol.md` finalized
 - Firmware implements the protocol
 - Host tool uses the protocol
 
