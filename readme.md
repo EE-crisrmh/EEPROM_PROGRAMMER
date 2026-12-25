@@ -9,9 +9,12 @@ it uses an **arduino nano** and **2x 74hc164 shift registers** to drive the eepr
 
 | stage | state |
 | --- | --- |
-| shift register chain on breadboard | tested |
-| full eeprom write + verify on breadboard | in progress |
-| pcb | next |
+| nano firmware and serial commands | working |
+| reading from the eeprom on breadboard | working |
+| address lines on breadboard | being re-checked |
+| writing + verify on breadboard | not passing yet, waiting on a replacement eeprom (current chip has a broken D3 leg and a suspect /we pin) |
+| schematic | in progress |
+| pcb layout | in progress |
 | macos host tool | planned |
 | enclosure | planned |
 
@@ -36,6 +39,8 @@ upload `software/firmware/eeprom_programmer/eeprom_programmer.ino`, then open th
 
 | command | what it does |
 | --- | --- |
+| `B` | bus test, checks that the eeprom is driving the data wires |
+| `H` | hold read mode, for measuring pins with a multimeter |
 | `A` | address line test, overwrites 16 bytes |
 | `T` | write and verify the full chip, overwrites everything |
 | `R AAAA` | read one byte (hex) |

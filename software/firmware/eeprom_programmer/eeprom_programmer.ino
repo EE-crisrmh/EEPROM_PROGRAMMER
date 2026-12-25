@@ -8,6 +8,8 @@
   - D3 has a pin (A3), so a good chip only needs DEAD_MASK set to 0x00
 
   serial monitor: 115200 baud, line ending "newline"
+    B          bus test: is the eeprom actually driving the data wires?
+    H          hold read mode so you can measure pins with a multimeter
     A          address line test, overwrites 16 bytes
     T          write and verify the full chip, about 6 minutes, overwrites everything
     R AAAA     read one byte  (hex)
@@ -118,6 +120,69 @@ bool check(uint16_t addr, uint8_t expected) {
   return false;
 }
 
+// all controls off: chip disabled, outputs off, not writing
+void eepromIdle() {
+  digitalWrite(EEPROM_WE, HIGH);
+  digitalWrite(EEPROM_OE, HIGH);
+  digitalWrite(EEPROM_CE, HIGH);
+}
+
+// puts a known value on the data wires, lets go, then looks at them.
+// a wire nobody is driving keeps the old value for a moment.
+// a wire the eeprom is driving changes to the eeprom's value.
+uint8_t probeBus(uint8_t before, bool eepromOn) {
+  eepromIdle();
+  busOutput(before);
+  busInput();
+  if (eepromOn) {
+    digitalWrite(EEPROM_CE, LOW);
+    digitalWrite(EEPROM_OE, LOW);
+  }
+  delayMicroseconds(2);
+  // read all 8 pins at once: A0-A3 are PC0-PC3, D8-D11 are PB0-PB3
+  uint8_t low = PINC;
+  uint8_t high = PINB;
+  eepromIdle();
+  return ((low & 0x0F) | (high << 4)) & ~DEAD_MASK;
+}
+
+void busTest() {
+  const uint8_t ones = (uint8_t)~DEAD_MASK;
+  setAddress(0);
+  uint8_t off0 = probeBus(0x00, false);
+  uint8_t off1 = probeBus(0xFF, false);
+  uint8_t on0 = probeBus(0x00, true);
+  uint8_t on1 = probeBus(0xFF, true);
+  Serial.print(F("eeprom off: "));
+  printHex(off0, 2);
+  Serial.print(' ');
+  printHex(off1, 2);
+  Serial.print(F("   eeprom on: "));
+  printHex(on0, 2);
+  Serial.print(' ');
+  printHex(on1, 2);
+  Serial.println();
+  if (off0 != 0x00 || off1 != ones) {
+    Serial.println(F("RESULT 1: a data wire is stuck or driven even with the eeprom off"));
+  } else if (on0 == on1) {
+    Serial.println(F("RESULT 2: the eeprom is driving the data wires, so reading works"));
+  } else if (on0 == 0x00 && on1 == ones) {
+    Serial.println(F("RESULT 3: the eeprom is not driving anything"));
+  } else {
+    Serial.print(F("RESULT 4: the eeprom is not driving these bits: "));
+    printHex(on0 ^ on1, 2);
+    Serial.println();
+  }
+}
+
+void holdRead() {
+  busInput();
+  digitalWrite(EEPROM_CE, LOW);
+  digitalWrite(EEPROM_OE, LOW);
+  Serial.println(F("holding read mode. /CE and /OE should be 0V, /WE should be 5V."));
+  Serial.println(F("send any other command to stop."));
+}
+
 // tests address 0 plus one address per line (0001, 0002, 0004 ... 4000).
 // every write happens before any read. if two addresses really point at the
 // same byte, the later write destroys the earlier one and the read catches it.
@@ -166,7 +231,12 @@ void handleLine() {
   unsigned int addr, value;
   char extra;
   char command = toupper(line[0]);
-  if (command == 'A' && line[1] == 0) {
+  eepromIdle();
+  if (command == 'B' && line[1] == 0) {
+    busTest();
+  } else if (command == 'H' && line[1] == 0) {
+    holdRead();
+  } else if (command == 'A' && line[1] == 0) {
     addressTest();
   } else if (command == 'T' && line[1] == 0) {
     fullTest();
@@ -178,7 +248,7 @@ void handleLine() {
     writeByte(addr, value);
     Serial.println(check(addr, value) ? F("ok") : F("write failed"));
   } else {
-    Serial.println(F("commands: A | T | R AAAA | W AAAA DD"));
+    Serial.println(F("commands: B | H | A | T | R AAAA | W AAAA DD"));
   }
 }
 
@@ -194,7 +264,7 @@ void setup() {
   pinMode(SR_DATA, OUTPUT);
   busInput();
   Serial.begin(115200);
-  Serial.println(F("ready. commands: A | T | R AAAA | W AAAA DD"));
+  Serial.println(F("ready. commands: B | H | A | T | R AAAA | W AAAA DD"));
 }
 
 void loop() {
