@@ -18,6 +18,8 @@ it uses an **arduino nano** and **2x 74hc164 shift registers** to drive the eepr
 | macos host tool | planned |
 | enclosure | planned |
 
+what each breadboard prototype proved is in [prototyping](prototyping/readme.md).
+
 ## why this exists
 
 i purchased a tl48 programmer but the workflow was not reliable on my mac. rather than depend on windows software, i am building a dedicated programmer that:
