@@ -3,7 +3,9 @@
 a standalone eeprom programmer for fast rom iteration on a 6502 computer, without relying on windows-only tools.
 it uses an **arduino nano** and **2x 74hc164 shift registers** to drive the eeprom address bus, write bytes in parallel, and read them back to verify.
 
-<img src="prototyping/images/breadboard_prototype.jpeg" width="360" alt="breadboard prototype"> <img width="2532" height="4032" alt="IMG_4208" src="https://github.com/user-attachments/assets/3e952202-88eb-43c5-b19c-5194f165b80a" />
+<img width="841" height="505" alt="Screenshot 2026-12-25 at 7 55 59 AM" src="https://github.com/user-attachments/assets/b2ce81d7-2b45-4081-a07b-50f0fe2d5771" />
+
+<img width="718" height="369" alt="Screenshot 2026-12-25 at 8 02 40 AM" src="https://github.com/user-attachments/assets/1a1c5a75-09f9-4226-8959-fc3429eed5fc" />
 
 
 ## status
