@@ -13,6 +13,8 @@ breadboard history of the eeprom programmer: what each prototype was for, what i
 
 ## prototype 1 (feb 2026)
 
+<img src="images/breadboard_prototype_1.jpeg" width="420" alt="breadboard prototype 1">
+
 first build of the idea: an arduino nano, two chained 74hc164 shift registers and an at28c256 on one breadboard. the goal was to find out if 2 nano pins could drive the full address bus while the nano reads and writes bytes in parallel.
 
 **what it proved**
@@ -33,6 +35,8 @@ a version with a bare atmega328p instead of the nano was also started in kicad, 
 notes: [feb 18](notes/second_code_notes.md), [feb 19](notes/third_code_notes.md), [feb 24](notes/fourth_code_notes.md), [design changes](notes/design_changes.md)
 
 ## prototype 2 (dec 2026)
+
+<img src="images/breadboard_prototype_2.jpeg" width="420" alt="breadboard prototype 2">
 
 a full rewire of the same design with /ce, /oe and /we each on their own nano pin, plus new firmware with built-in tests. the goal is to prove the circuit before making a pcb.
 
