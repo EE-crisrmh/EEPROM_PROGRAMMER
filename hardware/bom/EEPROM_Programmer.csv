@@ -1,0 +1,12 @@
+"Id";"Designator";"Footprint";"Quantity";"Designation";"Supplier and ref";
+1;"CS";"TestPoint_Pad_D3.0mm";1;"PROM_CS";;;
+2;"R3,R5,R2,R4,R1";"R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal";5;"10k";;;
+3;"C1,C3,C4,C2";"C_Disc_D5.0mm_W2.5mm_P5.00mm";4;"0.1u";;;
+4;"U2";"DIP-28_W15.24mm_Socket_LongPads";1;"28C256";;;
+5;"U1,U3";"DIP-14_W7.62mm_Socket_LongPads";2;"74HC164";;;
+6;"OE";"TestPoint_Pad_D3.0mm";1;"PROM_OE";;;
+7;"A1";"Arduino_Nano";1;"Arduino_Nano_v2.x";;;
+8;"PWR";"TestPoint_Pad_D3.0mm";1;"PWR";;;
+9;"GND";"TestPoint_Pad_D3.0mm";1;"GND";;;
+10;"WE";"TestPoint_Pad_D3.0mm";1;"PROM_WE";;;
+11;"C5";"CP_Radial_D5.0mm_P2.00mm";1;"10u";;;
